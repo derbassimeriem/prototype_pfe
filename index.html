@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174b3d">
+  <meta name="description" content="Visit Algeria — votre compagnon intelligent pour découvrir l'Algérie.">
+  <title>Visit Algeria — Explorez autrement</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#home" data-screen="home">
+    <span class="brand-mark">VA</span>
+    <span>VISIT <b>ALGERIA</b>
+      <small>Discover beyond the ordinary</small>
+    </span>
+  </a>
+
+  <nav class="desktop-nav" aria-label="Navigation principale">
+    <button data-screen="home" class="nav-link active">Accueil</button>
+    <button data-screen="explore" class="nav-link">Explorer</button>
+    <button data-screen="events" class="nav-link">Événements</button>
+    <button data-screen="planner" class="nav-link">Planifier</button>
+    <button data-screen="space" class="nav-link">Mon espace</button>
+  </nav>
+
+  <button class="avatar" data-screen="space" aria-label="Mon espace">MZ</button>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="screen active">
+  <div class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">L'ALGÉRIE, MILLE HISTOIRES À VIVRE</span>
+      <h1>Votre prochaine<br><em>histoire commence ici.</em></h1>
+      <p>Des paysages du Sahara aux ruelles chargées d'histoire, découvrez l'Algérie à votre rythme.</p>
+      <div class="hero-actions">
+        <button class="btn light" data-screen="explore">Explorer les destinations <span>↗</span></button>
+        <button class="text-btn light-text" data-screen="planner">Créer mon voyage →</button>
+      </div>
+    </div>
+    <div class="hero-stamp"><span>01</span><small>Un pays<br>à découvrir</small></div>
+  </div>
+
+  <div class="content-wrap">
+    <div class="search-panel">
+      <span>⌕</span>
+      <input id="homeSearch" placeholder="Où souhaitez-vous aller ?" aria-label="Rechercher une destination">
+      <button class="btn primary" id="homeSearchBtn">Rechercher</button>
+    </div>
+
+    <div class="section-head">
+      <div><span class="eyebrow">SÉLECTION VISIT ALGERIA</span><h2>À découvrir maintenant</h2></div>
+      <button class="text-btn" data-screen="explore">Toutes les destinations →</button>
+    </div>
+    <div class="destination-grid" id="featuredDestinations"></div>
+
+    <div class="split-promo">
+      <div>
+        <span class="eyebrow">VOTRE VOYAGE, VOS RÈGLES</span>
+        <h2>Un itinéraire qui<br><em>vous ressemble.</em></h2>
+        <p>Indiquez vos envies, votre budget et votre durée. Notre planificateur vous aide à composer votre escapade.</p>
+        <button class="btn primary" data-screen="planner">Planifier mon séjour →</button>
+      </div>
+      <div class="promo-art">
+        <div class="sun"></div><div class="arch"></div>
+        <span>ALGERIA<br>IS WAITING</span>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div><span class="eyebrow">À NE PAS MANQUER</span><h2>Les prochains événements</h2></div>
+      <button class="text-btn" data-screen="events">Voir le calendrier →</button>
+    </div>
+    <div class="event-strip" id="homeEvents"></div>
+
+    <div class="fennak-banner">
+      <img src="assets/fennak.svg" alt="Mascotte Fennak">
+      <div>
+        <span class="eyebrow">VOTRE COMPAGNON DE VOYAGE</span>
+        <h2>Besoin d'un conseil ?</h2>
+        <p>Fennak est là pour vous aider à découvrir l'Algérie.</p>
+      </div>
+      <button class="btn light" id="openChat">Discuter avec Fennak ↗</button>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORE -->
+<section id="explore" class="screen">
+  <div class="page-heading">
+    <span class="eyebrow">EXPLOREZ L'ALGÉRIE</span>
+    <h1>Il y a tant à <em>découvrir.</em></h1>
+    <p>Des idées de voyage selon vos envies. Les informations présentées ici sont des exemples de démonstration.</p>
+  </div>
+  <div class="content-wrap">
+    <div class="filter-bar">
+      <input id="destinationSearch" placeholder="Rechercher un lieu…">
+      <select id="categoryFilter">
+        <option value="all">Toutes les catégories</option>
+        <option value="Nature">Nature</option>
+        <option value="Patrimoine">Patrimoine</option>
+        <option value="Désert">Désert</option>
+        <option value="Ville">Ville</option>
+      </select>
+      <select id="regionFilter">
+        <option value="all">Toutes les régions</option>
+        <option>Nord</option><option>Sud</option><option>Est</option><option>Ouest</option>
+      </select>
+    </div>
+    <div class="destination-grid" id="allDestinations"></div>
+    <p class="data-note">ⓘ Contenu de démonstration — vérifiez les informations pratiques avant votre départ.</p>
+  </div>
+</section>
+
+<!-- DESTINATION DETAILS -->
+<section id="detail" class="screen">
+  <div class="content-wrap detail-wrap" id="destinationDetail"></div>
+</section>
+
+<!-- AI PLANNER -->
+<section id="planner" class="screen">
+  <div class="page-heading">
+    <span class="eyebrow">PLANIFICATEUR INTELLIGENT</span>
+    <h1>Imaginez. Nous aidons à <em>organiser.</em></h1>
+    <p>Quelques préférences suffisent pour créer une première proposition de voyage.</p>
+  </div>
+  <div class="content-wrap">
+    <form class="planner-card" id="plannerForm">
+      <div class="form-grid">
+        <label>Votre point de départ
+          <input name="start" placeholder="Ex. Alger" required>
+        </label>
+        <label>Durée du séjour
+          <select name="duration">
+            <option>Un week-end</option><option>3 à 5 jours</option>
+            <option>Une semaine</option><option>Plus d'une semaine</option>
+          </select>
+        </label>
+        <label>Budget indicatif
+          <select name="budget">
+            <option>Économique</option><option>Modéré</option><option>Confort</option>
+          </select>
+        </label>
+        <label>Avec qui voyagez-vous ?
+          <select name="companions">
+            <option>Seul(e)</option><option>En couple</option>
+            <option>En famille</option><option>Entre amis</option>
+          </select>
+        </label>
+      </div>
+
+      <fieldset>
+        <legend>Qu'aimez-vous découvrir ?</legend>
+        <div class="choice-list">
+          <label><input type="checkbox" name="interest" value="Nature"> Nature</label>
+          <label><input type="checkbox" name="interest" value="Patrimoine"> Patrimoine</label>
+          <label><input type="checkbox" name="interest" value="Gastronomie"> Gastronomie</label>
+          <label><input type="checkbox" name="interest" value="Aventure"> Aventure</label>
+          <label><input type="checkbox" name="interest" value="Détente"> Détente</label>
+        </div>
+      </fieldset>
+
+      <label class="consent">
+        <input type="checkbox" name="context">
+        Je souhaite recevoir des suggestions adaptées à mes préférences (simulation locale).
+      </label>
+
+      <button class="btn primary" type="submit">Générer une proposition →</button>
+      <p class="data-note">Cette démonstration ne constitue pas une recommandation générée par une IA réelle.</p>
+    </form>
+    <div id="itineraryResult" class="itinerary-result" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- EVENT TRACKER -->
+<section id="events" class="screen">
+  <div class="page-heading">
+    <span class="eyebrow">AGENDA LOCAL</span>
+    <h1>Vivez l'Algérie <em>en mouvement.</em></h1>
+    <p>Festivals, culture, patrimoine et rendez-vous locaux.</p>
+  </div>
+  <div class="content-wrap">
+    <div class="filter-bar">
+      <input id="eventSearch" placeholder="Rechercher un événement…">
+      <select id="eventCategory">
+        <option value="all">Toutes les catégories</option>
+        <option>Culture</option><option>Festival</option>
+        <option>Exposition</option><option>Musique</option>
+      </select>
+      <select id="eventRegion">
+        <option value="all">Toutes les wilayas</option>
+        <option>Alger</option><option>Constantine</option>
+        <option>Tamanrasset</option><option>Oran</option>
+      </select>
+    </div>
+    <div class="event-grid" id="allEvents"></div>
+    <p class="data-note">ⓘ Événements fictifs de démonstration. Dates, lieux et organisateurs sont à confirmer.</p>
+  </div>
+</section>
+
+<!-- PERSONAL SPACE -->
+<section id="space" class="screen">
+  <div class="page-heading">
+    <span class="eyebrow">VOTRE ESPACE PERSONNEL</span>
+    <h1>Vos voyages, <em>vos souvenirs.</em></h1>
+    <p>Retrouvez vos destinations favorites, vos albums et vos projets de voyage.</p>
+  </div>
+  <div class="content-wrap">
+    <div class="space-tabs">
+      <button class="tab active" data-tab="favorites">Favoris</button>
+      <button class="tab" data-tab="albums">Mon album</button>
+      <button class="tab" data-tab="savedEvents">Événements sauvegardés</button>
+      <button class="tab" data-tab="privacy">Confidentialité</button>
+    </div>
+    <div id="spacePanel"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a class="brand footer-brand" href="#home" data-screen="home">
+    <span class="brand-mark">VA</span>
+    <span>VISIT <b>ALGERIA</b><small>Discover beyond the ordinary</small></span>
+  </a>
+  <p>Explorez l'Algérie, à votre manière.</p>
+  <small>Prototype académique — données de démonstration · © 2026 Visit Algeria</small>
+</footer>
+
+<nav class="mobile-nav" aria-label="Navigation mobile">
+  <button data-screen="home" class="active"><span>⌂</span>Accueil</button>
+  <button data-screen="explore"><span>⌕</span>Explorer</button>
+  <button data-screen="events"><span>▦</span>Événements</button>
+  <button data-screen="planner"><span>✧</span>Planifier</button>
+  <button data-screen="space"><span>○</span>Espace</button>
+</nav>
+
+<!-- FENNAK CHATBOT -->
+<button class="chat-fab" id="chatFab" aria-label="Ouvrir Fennak">
+  <img src="assets/fennak.svg" alt="">
+</button>
+
+<aside class="chat-panel" id="chatPanel" aria-label="Assistant Fennak" aria-hidden="true">
+  <div class="chat-head">
+    <img src="assets/fennak.svg" alt="">
+    <div><b>Fennak</b><small>Votre compagnon de voyage · Démo</small></div>
+    <button id="closeChat" aria-label="Fermer">×</button>
+  </div>
+  <div class="chat-messages" id="chatMessages" aria-live="polite">
+    <div class="message bot">Azul ! 🦊 Je suis Fennak. Win hab tروح ? Je peux vous aider à découvrir l'Algérie.</div>
+  </div>
+  <div class="quick-prompts">
+    <button>Que visiter à Alger ?</button>
+    <button>Une idée en famille ?</button>
+  </div>
+  <form id="chatForm" class="chat-input">
+    <input id="chatInput" placeholder="Écrivez à Fennak…" aria-label="Votre message">
+    <button aria-label="Envoyer">➤</button>
+  </form>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
